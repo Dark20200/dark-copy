@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy Page</title>
+</head>
+<body style="background:#000; color:white; font-family:Arial; text-align:center; margin-top:40px;">
+
+<h2>تم النسخ تلقائيًا ✔️</h2>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const text = params.get("text");
+
+  if (text) {
+    navigator.clipboard.writeText(text).then(() => {
+      console.log("Copied:", text);
+    }).catch(err => {
+      console.error("Copy failed:", err);
+    });
+  }
+</script>
+
+</body>
+</html>
